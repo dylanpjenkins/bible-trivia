@@ -1,0 +1,1591 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Super Cool Ultimate Freeway Bible Trivia Mega Extravaganza</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --blue-900: #0b1437;
+      --blue-800: #14225e;
+      --blue-700: #1d3098;
+      --blue-600: #2a44d6;
+      --blue-500: #4a63f5;
+      --gold-500: #f5c451;
+      --gold-400: #ffd97a;
+      --gold-300: #ffe9a8;
+      --green-500: #16a34a;
+      --green-600: #15803d;
+      --red-500: #dc2626;
+      --red-600: #b91c1c;
+      --bg: #070b22;
+      --panel: #0f1742;
+      --panel-2: #182160;
+      --done: #1a2452;
+      --text: #f8fafc;
+      --text-dim: #cbd5e1;
+      --muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.5);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background:
+        radial-gradient(ellipse at top left, rgba(74, 99, 245, 0.15), transparent 50%),
+        radial-gradient(ellipse at bottom right, rgba(245, 196, 81, 0.08), transparent 50%),
+        var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      height: 100vh;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    /* Top bar */
+    header {
+      flex: 0 0 auto;
+      padding: 14px 24px;
+      background: linear-gradient(180deg, rgba(20, 34, 94, 0.95), rgba(11, 20, 55, 0.95));
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    header h1 {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      font-weight: 900;
+      color: var(--gold-400);
+      font-size: 1.5rem;
+      letter-spacing: -0.01em;
+      flex: 1 1 auto;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 4px;
+      background: rgba(0, 0, 0, 0.25);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      background: transparent;
+      color: var(--text-dim);
+      border: none;
+      padding: 8px 18px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 6px;
+      letter-spacing: 0.02em;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--gold-500);
+      color: var(--blue-900);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-btn:hover:not(.active) {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+    }
+
+    .reset-btn {
+      background: rgba(220, 38, 38, 0.15);
+      color: #fca5a5;
+      border: 1px solid rgba(220, 38, 38, 0.4);
+      padding: 8px 16px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 8px;
+      letter-spacing: 0.02em;
+      transition: all 0.15s ease;
+    }
+
+    .reset-btn:hover {
+      background: var(--red-500);
+      color: white;
+      border-color: var(--red-500);
+    }
+
+    /* Main layout */
+    main {
+      flex: 1 1 auto;
+      display: flex;
+      min-height: 0;
+    }
+
+    .board-wrap {
+      flex: 1 1 auto;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .board {
+      flex: 1 1 auto;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      grid-auto-rows: 1fr;
+      gap: 10px;
+      min-height: 0;
+    }
+
+    .cat-header {
+      background: linear-gradient(180deg, var(--blue-700), var(--blue-800));
+      color: var(--gold-300);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px 12px;
+      font-weight: 800;
+      font-size: 1.4rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.15;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .clue {
+      background: linear-gradient(180deg, var(--blue-600), var(--blue-700));
+      color: var(--gold-400);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-family: 'Inter', sans-serif;
+      font-size: 2.4rem;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+      box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+    }
+
+    .clue:hover {
+      background: linear-gradient(180deg, var(--blue-500), var(--blue-600));
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    }
+
+    .clue.done {
+      background: var(--done);
+      color: transparent;
+      cursor: default;
+      text-shadow: none;
+      border-color: var(--border);
+      box-shadow: none;
+    }
+
+    .clue.done:hover {
+      background: var(--done);
+      transform: none;
+    }
+
+    /* Final round area */
+    .final-wrap {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      padding: 20px;
+      text-align: center;
+      overflow-y: auto;
+    }
+
+    .final-card {
+      background: linear-gradient(180deg, var(--panel-2), var(--panel));
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 36px 44px;
+      max-width: 980px;
+      width: 100%;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .final-card h2 {
+      color: var(--gold-400);
+      font-family: 'Inter', sans-serif;
+      font-weight: 900;
+      margin: 0 0 8px;
+      font-size: 2rem;
+      letter-spacing: -0.01em;
+    }
+
+    .final-card .category-hint {
+      color: var(--text-dim);
+      font-size: 1.15rem;
+      margin: 4px 0 28px;
+      font-weight: 500;
+    }
+
+    .final-card .question-text {
+      color: white;
+      font-size: 2rem;
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      line-height: 1.3;
+      margin: 24px 0;
+    }
+
+    .final-card .answer-text {
+      color: var(--gold-400);
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin: 16px 0;
+      padding: 18px 24px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      line-height: 1.5;
+    }
+
+    .wagers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .wager-row {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--border);
+      padding: 14px;
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .wager-row label {
+      font-weight: 600;
+      color: var(--text-dim);
+      font-size: 0.9rem;
+    }
+
+    .wager-row input {
+      padding: 10px 12px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: rgba(0, 0, 0, 0.3);
+      color: white;
+      text-align: center;
+      font-family: inherit;
+      transition: border-color 0.15s ease;
+    }
+
+    .wager-row input:focus {
+      outline: none;
+      border-color: var(--gold-500);
+    }
+
+    .wager-row .team-buttons {
+      display: flex;
+      gap: 14px;
+    }
+
+    .wager-row .team-buttons button {
+      flex: 1;
+      padding: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: none;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      color: white;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .final-controls {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .final-controls button {
+      background: var(--gold-500);
+      color: var(--blue-900);
+      border: none;
+      padding: 12px 28px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      letter-spacing: 0.02em;
+      transition: all 0.15s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .final-controls button:hover {
+      background: var(--gold-400);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* Sidebar */
+    aside {
+      flex: 0 0 300px;
+      background: linear-gradient(180deg, var(--panel), var(--bg));
+      border-left: 1px solid var(--border-strong);
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+    }
+
+    aside h2 {
+      margin: 0 0 4px;
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      text-align: left;
+      letter-spacing: 0.1em;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 0 4px;
+    }
+
+    .team-card {
+      background: linear-gradient(180deg, var(--panel-2), var(--panel));
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: relative;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .team-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .team-card .team-name-input {
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 600;
+      width: 100%;
+      padding: 4px 6px;
+      border-radius: 4px;
+      border-bottom: 1px solid transparent;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .team-card .team-name-input:hover {
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .team-card .team-name-input:focus {
+      outline: none;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .team-card .score {
+      font-family: 'Inter', sans-serif;
+      font-size: 1.9rem;
+      font-weight: 900;
+      color: var(--gold-400);
+      text-align: center;
+      letter-spacing: -0.02em;
+      padding: 4px 0;
+    }
+
+    .team-card .score.negative {
+      color: #f87171;
+    }
+
+    .team-card .remove-team {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      padding: 3px 8px;
+      font-size: 0.7rem;
+      border-radius: 4px;
+      cursor: pointer;
+      align-self: flex-end;
+      font-weight: 500;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .team-card .remove-team:hover {
+      color: #fca5a5;
+      background: rgba(220, 38, 38, 0.1);
+      border-color: rgba(220, 38, 38, 0.25);
+    }
+
+    .add-team {
+      background: transparent;
+      color: var(--gold-400);
+      border: 1px dashed rgba(245, 196, 81, 0.4);
+      padding: 10px;
+      font-weight: 600;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      font-size: 0.9rem;
+      letter-spacing: 0.02em;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .add-team:hover {
+      background: rgba(245, 196, 81, 0.08);
+      border-color: var(--gold-500);
+      border-style: solid;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 11, 34, 0.85);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 24px;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes scaleIn {
+      from {
+        opacity: 0;
+        transform: scale(0.96);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal {
+      background: linear-gradient(180deg, var(--blue-700), var(--blue-800));
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 32px 40px;
+      max-width: 1100px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+      animation: scaleIn 0.2s ease;
+    }
+
+    .modal .clue-meta {
+      color: var(--text-dim);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      letter-spacing: 0.12em;
+      font-weight: 600;
+    }
+
+    .modal .clue-value {
+      color: var(--gold-400);
+      font-size: 2.4rem;
+      font-family: 'Inter', sans-serif;
+      font-weight: 900;
+      margin-bottom: 24px;
+      letter-spacing: -0.02em;
+    }
+
+    .modal .question {
+      color: white;
+      font-size: 1.9rem;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      line-height: 1.4;
+      margin: 24px 0;
+    }
+
+    .modal .answer {
+      color: var(--gold-400);
+      font-size: 1.35rem;
+      font-weight: 600;
+      margin: 20px 0;
+      padding: 18px 24px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      line-height: 1.5;
+    }
+
+    .modal .reveal-btn {
+      background: var(--gold-500);
+      color: var(--blue-900);
+      border: none;
+      padding: 12px 28px;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      margin: 8px 0;
+      letter-spacing: 0.02em;
+      transition: all 0.15s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .modal .reveal-btn:hover {
+      background: var(--gold-400);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .modal .team-actions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 24px 0;
+    }
+
+    .team-action {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .team-action .team-action-name {
+      font-weight: 600;
+      color: var(--text);
+      font-size: 0.95rem;
+      padding: 2px 4px;
+    }
+
+    .team-action .btns {
+      display: flex;
+      gap: 14px;
+    }
+
+    .team-action button {
+      flex: 1;
+      padding: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: none;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      color: white;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .btn-correct {
+      background: var(--green-500);
+    }
+
+    .btn-correct:hover:not(:disabled) {
+      background: var(--green-600);
+      transform: translateY(-1px);
+    }
+
+    .btn-wrong {
+      background: var(--red-500);
+    }
+
+    .btn-wrong:hover:not(:disabled) {
+      background: var(--red-600);
+      transform: translateY(-1px);
+    }
+
+    .btn-correct:disabled,
+    .btn-wrong:disabled {
+      cursor: not-allowed;
+    }
+
+    .btn-correct.selected {
+      background: var(--green-600);
+      box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.45), var(--shadow-md);
+      color: white;
+      opacity: 1;
+    }
+
+    .btn-wrong.selected {
+      background: var(--red-600);
+      box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.45), var(--shadow-md);
+      color: white;
+      opacity: 1;
+    }
+
+    .btn-correct.unselected,
+    .btn-wrong.unselected {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      box-shadow: none;
+    }
+
+    .modal .close-btn {
+      background: transparent;
+      color: var(--text-dim);
+      border: 1px solid var(--border-strong);
+      padding: 10px 24px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      margin-top: 12px;
+      letter-spacing: 0.02em;
+      transition: all 0.15s ease;
+    }
+
+    .modal .close-btn:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: white;
+    }
+
+    .daily-double-banner {
+      background: linear-gradient(135deg, var(--gold-500), var(--gold-400));
+      color: var(--blue-900);
+      font-family: 'Inter', sans-serif;
+      font-size: 2.6rem;
+      font-weight: 900;
+      padding: 20px;
+      margin: 0 0 24px;
+      border-radius: var(--radius-md);
+      letter-spacing: 0.02em;
+      box-shadow: var(--shadow-md);
+    }
+
+    .dd-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-items: center;
+      margin: 16px 0 24px;
+    }
+
+    .dd-controls label {
+      color: var(--text-dim);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .dd-controls select,
+    .dd-controls input {
+      padding: 10px 14px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: rgba(0, 0, 0, 0.3);
+      color: white;
+      min-width: 280px;
+      text-align: center;
+      font-family: inherit;
+      transition: border-color 0.15s ease;
+    }
+
+    .dd-controls select:focus,
+    .dd-controls input:focus {
+      outline: none;
+      border-color: var(--gold-500);
+    }
+
+    .empty-teams {
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 24px 12px;
+      text-align: center;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    /* Scrollbars */
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: rgba(0, 0, 0, 0.2);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 5px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Super Cool Ultimate Freeway Youth Bible Trivia Mega Extravaganza: The Sequel III</h1>
+    <div class="tabs">
+      <button class="tab-btn active" data-round="1">Round 1</button>
+      <button class="tab-btn" data-round="2">Round 2</button>
+      <button class="tab-btn" data-round="final">Final</button>
+    </div>
+    <button class="reset-btn" id="resetBtn">Reset Game</button>
+  </header>
+
+  <main>
+    <div class="board-wrap" id="boardWrap"></div>
+    <aside>
+      <h2>Teams</h2>
+      <div id="teamList"></div>
+      <button class="add-team" id="addTeamBtn">+ Add Team</button>
+    </aside>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" id="modal"></div>
+  </div>
+
+  <script>
+    const DATA = {
+      rounds: [
+        {
+          name: "Round 1",
+          values: [100, 200, 300, 400, 500],
+          categories: [
+            {
+              name: "Old Testament",
+              clues: [
+                { q: "Who built an ark to survive a worldwide flood?", a: "Noah" },
+                { q: "What sea did God part so Moses and the Israelites could escape Egypt?", a: "The Red Sea" },
+                { q: "What shepherd boy defeated the giant Goliath with a sling and a stone?", a: "David" },
+                { q: "Who had a sleepover with lions?", a: "Daniel" },
+                { q: "Which prophet was taken up to heaven in a whirlwind with a chariot of fire?", a: "Elijah" }
+              ]
+            },
+            {
+              name: "New Testament",
+              clues: [
+                { q: "In what town was Jesus born?", a: "Bethlehem" },
+                { q: "Which disciple denied Jesus three times before the rooster crowed?", a: "Peter" },
+                { q: "What tax collector climbed a sycamore tree to see Jesus?", a: "Zacchaeus" },
+                { q: "On the road to what city was Saul blinded by a light and met Jesus?", a: "Damascus" },
+                { q: "At a wedding in what town did Jesus perform his first miracle, turning water into wine?", a: "Cana" }
+              ]
+            },
+            {
+              name: "Parables",
+              clues: [
+                { q: "In the parable of the lost sheep, how many sheep does the shepherd leave to find the one that wandered off?", a: "99" },
+                { q: "In which parable does a man help a beaten traveler after a priest and Levite pass by?", a: "The Good Samaritan" },
+                { q: "Which son demanded his inheritance early, wasted it, and returned home to a forgiving father?", a: "The Prodigal Son" },
+                { q: "In which parable do seeds fall on four types of ground: the path, rocky ground, thorns, and good soil?", a: "The Parable of the Sower" },
+                { q: "In the parable of the talents, what happened to the servant who buried his one talent?", a: "He was called wicked and lazy and cast into outer darkness" }
+              ]
+            },
+            {
+              name: "Famous Verses (Fill in the Blank)",
+              clues: [
+                { q: "\"For God so loved the world that he gave his one and only ___, that whoever believes in him shall not perish but have eternal life.\" (John 3:16)", a: "Son" },
+                { q: "\"The Lord is my ___; I shall not want.\" (Psalm 23:1)", a: "Shepherd" },
+                { dailyDouble: true, q: "\"Be still, and know that I am ___.\" (Psalm 46:10)", a: "God" },
+                { q: "\"Now faith is the substance of things hoped for, the ___ of things not seen.\" (Hebrews 11:1)", a: "Evidence" },
+                { q: "\"He has shown you, O mortal, what is good. And what does the Lord require of you? To act justly and to love mercy and to walk ___ with your God.\" (Micah 6:8)", a: "Humbly" }
+              ]
+            },
+            {
+              name: "Who Said It?",
+              clues: [
+                { q: "Who said \"Let there be light\"?", a: "God" },
+                { q: "Who said \"Let my people go!\" to Pharaoh?", a: "Moses" },
+                { q: "Who said \"I have fought the good fight, I have finished the race, I have kept the faith\"?", a: "Paul" },
+                { q: "Who said \"As for me and my house, we will serve the Lord\"?", a: "Joshua" },
+                { q: "Who said \"Whither thou goest, I will go\"?", a: "Ruth" }
+              ]
+            }
+          ]
+        },
+        {
+          name: "Round 2",
+          values: [200, 400, 600, 800, 1000],
+          categories: [
+            {
+              name: "Bible or Not?",
+              subtitle: "Read the verse or claim. Team guesses \"Bible\" or \"Not in the Bible.\"",
+              clues: [
+                { q: "\"God helps those who help themselves.\"", a: "Not in the Bible (commonly attributed but actually from Aesop / Ben Franklin)" },
+                { q: "\"Money is the root of all evil.\"", a: "Not exactly — the actual verse is \"the LOVE of money is a root of all kinds of evil\" (1 Timothy 6:10). Accept \"not in the Bible\" as correct." },
+                { q: "\"With great power comes great responsibility.\"", a: "Not in the Bible (Spider-Man / Uncle Ben)" },
+                { dailyDouble: true, q: "\"The lion shall lie down with the lamb.\"", a: "Not in the Bible — common misquote of Isaiah 11:6, which actually says \"the wolf shall dwell with the lamb.\"" },
+                { q: "\"Cleanliness is next to godliness.\"", a: "Not in the Bible (attributed to John Wesley)" }
+              ]
+            },
+            {
+              name: "Poorly Described Bible Stories",
+              subtitle: "Read the (terrible) description. Team names the Bible story or person.",
+              clues: [
+                { q: "\"Some kid yeets a rock at a really tall guy and it works.\"", a: "David and Goliath" },
+                { q: "\"Guy ditches work, gets eaten by a fish, the fish throws up, he goes back to work.\"", a: "Jonah (and the great fish)" },
+                { q: "\"Construction crew tries to build a sky-high apartment complex. Boss changes everyone's WiFi language and the project gets cancelled.\"", a: "The Tower of Babel" },
+                { q: "\"Three guys refuse to bow to a giant gold action figure, get tossed into an oven, walk out without even smelling like smoke.\"", a: "Shadrach, Meshach, and Abednego (Daniel 3)" },
+                { q: "\"Buff dude with luscious hair takes a nap, gets a really bad haircut, becomes a regular dude.\"", a: "Samson (and Delilah)" }
+              ]
+            },
+            {
+              name: "Miscellaneous",
+              clues: [
+                { q: "What food fell from heaven each morning to feed the Israelites in the desert?", a: "Manna" },
+                { q: "Samson's strength was tied to what part of his body?", a: "His hair" },
+                { q: "Which prophet was swallowed by a great fish and lived inside it for three days?", a: "Jonah" },
+                { q: "Balaam was rebuked by what talking animal?", a: "A donkey" },
+                { q: "How many people were on Noah's ark?", a: "Eight (Noah, his wife, his three sons, and their wives)" }
+              ]
+            },
+            {
+              name: "Bible Bad Boys",
+              clues: [
+                { q: "This brother killed Abel out of jealousy, becoming the first murderer.", a: "Cain" },
+                { q: "This Egyptian ruler refused to let God's people go, even after ten plagues.", a: "Pharaoh" },
+                { q: "This disciple betrayed Jesus for thirty pieces of silver.", a: "Judas Iscariot" },
+                { q: "This king tried to kill baby Jesus by ordering all baby boys in Bethlehem to be killed.", a: "Herod (the Great)" },
+                { q: "This royal advisor plotted to kill all the Jews in Persia, but was hanged on the very gallows he built for Mordecai.", a: "Haman (Book of Esther)" }
+              ]
+            },
+            {
+              name: "The Commandments",
+              subtitle: "Most questions ask kids to name a specific commandment. Don't worry about exact wording — accept the right idea.",
+              clues: [
+                { q: "How many commandments did God give Moses?", a: "Ten" },
+                { q: "On what mountain did Moses receive the Ten Commandments?", a: "Mount Sinai" },
+                { dailyDouble: true, q: "What sacred container did the Israelites carry the stone tablets of the Ten Commandments in?", a: "The Ark of the Covenant" },
+                { q: "When Moses came down the mountain with the commandments, what idol did he find the Israelites worshipping?", a: "The Golden Calf" },
+                { q: "What did Jesus say was the greatest commandment?", a: "Love the Lord your God with all your heart, soul, and mind. (Matthew 22:37)" }
+              ]
+            }
+          ]
+        }
+      ],
+      final: {
+        categoryHint: "Apples, Oranges, Grapes, Oh My!",
+        question: "Name the Fruits of the Spirit in order.",
+        answer: "Love, joy, peace, patience, kindness, goodness, faithfulness, gentleness, self-control."
+      }
+    };
+
+    const STORAGE_KEY = "ultimate-freeway-bible-trivia-state-v1";
+
+    function defaultState() {
+      return {
+        currentRound: "1",   // "1", "2", or "final"
+        teams: [
+          { id: 1, name: "Team 1", score: 0 },
+          { id: 2, name: "Team 2", score: 0 }
+        ],
+        nextTeamId: 3,
+        // done[round][catIdx][clueIdx] = true
+        done: { "1": {}, "2": {} },
+        // final: per-team wagers and result; phase: 'wager' | 'question' | 'answer' | 'scored'
+        final: { wagers: {}, phase: "wager", scored: {} }
+      };
+    }
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        // shallow merge to be safe with future fields
+        return Object.assign(defaultState(), parsed);
+      } catch (e) {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function isDone(roundKey, catIdx, clueIdx) {
+      const r = state.done[roundKey] || {};
+      const c = r[catIdx] || {};
+      return !!c[clueIdx];
+    }
+
+    function markDone(roundKey, catIdx, clueIdx) {
+      if (!state.done[roundKey]) state.done[roundKey] = {};
+      if (!state.done[roundKey][catIdx]) state.done[roundKey][catIdx] = {};
+      state.done[roundKey][catIdx][clueIdx] = true;
+      saveState();
+    }
+
+    function fmtMoney(n) {
+      const sign = n < 0 ? "-" : "";
+      return sign + "$" + Math.abs(n).toLocaleString();
+    }
+
+    /* ---------- Rendering ---------- */
+
+    const boardWrap = document.getElementById("boardWrap");
+    const teamList = document.getElementById("teamList");
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modal = document.getElementById("modal");
+
+    function render() {
+      // tabs
+      tabBtns.forEach(b => {
+        b.classList.toggle("active", b.dataset.round === state.currentRound);
+      });
+      if (state.currentRound === "final") renderFinal();
+      else renderBoard(state.currentRound);
+      renderTeams();
+    }
+
+    function renderBoard(roundKey) {
+      const round = DATA.rounds[roundKey === "1" ? 0 : 1];
+      boardWrap.innerHTML = "";
+      const board = document.createElement("div");
+      board.className = "board";
+
+      // headers row
+      round.categories.forEach(cat => {
+        const h = document.createElement("div");
+        h.className = "cat-header";
+        h.textContent = cat.name;
+        board.appendChild(h);
+      });
+      // value rows
+      for (let row = 0; row < round.values.length; row++) {
+        round.categories.forEach((cat, catIdx) => {
+          const cell = document.createElement("div");
+          cell.className = "clue";
+          const value = round.values[row];
+          cell.textContent = "$" + value;
+          if (isDone(roundKey, catIdx, row)) {
+            cell.classList.add("done");
+          } else {
+            cell.addEventListener("click", () => openClue(roundKey, catIdx, row));
+          }
+          board.appendChild(cell);
+        });
+      }
+      boardWrap.appendChild(board);
+    }
+
+    function renderTeams() {
+      teamList.innerHTML = "";
+      if (state.teams.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-teams";
+        empty.textContent = "No teams yet. Click \"+ Add Team\" to start.";
+        teamList.appendChild(empty);
+        return;
+      }
+      state.teams.forEach(team => {
+        const card = document.createElement("div");
+        card.className = "team-card";
+
+        const nameInput = document.createElement("input");
+        nameInput.className = "team-name-input";
+        nameInput.value = team.name;
+        nameInput.addEventListener("change", () => {
+          team.name = nameInput.value || ("Team " + team.id);
+          nameInput.value = team.name;
+          saveState();
+        });
+        card.appendChild(nameInput);
+
+        const score = document.createElement("div");
+        score.className = "score" + (team.score < 0 ? " negative" : "");
+        score.textContent = fmtMoney(team.score);
+        card.appendChild(score);
+
+        const remove = document.createElement("button");
+        remove.className = "remove-team";
+        remove.textContent = "Remove";
+        remove.addEventListener("click", () => {
+          if (confirm("Remove " + team.name + "?")) {
+            state.teams = state.teams.filter(t => t.id !== team.id);
+            saveState();
+            render();
+          }
+        });
+        card.appendChild(remove);
+
+        teamList.appendChild(card);
+      });
+    }
+
+    /* ---------- Clue modal ---------- */
+
+    function openClue(roundKey, catIdx, clueIdx) {
+      const round = DATA.rounds[roundKey === "1" ? 0 : 1];
+      const cat = round.categories[catIdx];
+      const clue = cat.clues[clueIdx];
+      const value = round.values[clueIdx];
+
+      if (clue.dailyDouble) {
+        openDailyDouble(roundKey, catIdx, clueIdx, cat, clue, value);
+      } else {
+        openRegularClue(roundKey, catIdx, clueIdx, cat, clue, value);
+      }
+    }
+
+    function openRegularClue(roundKey, catIdx, clueIdx, cat, clue, value) {
+      let answerRevealed = false;
+      const decisions = {};
+      function build() {
+        modal.innerHTML = "";
+        const meta = document.createElement("div");
+        meta.className = "clue-meta";
+        meta.textContent = cat.name;
+        modal.appendChild(meta);
+
+        const val = document.createElement("div");
+        val.className = "clue-value";
+        val.textContent = "$" + value;
+        modal.appendChild(val);
+
+        const q = document.createElement("div");
+        q.className = "question";
+        q.textContent = clue.q;
+        modal.appendChild(q);
+
+        if (!answerRevealed) {
+          const reveal = document.createElement("button");
+          reveal.className = "reveal-btn";
+          reveal.textContent = "Reveal Answer";
+          reveal.addEventListener("click", () => { answerRevealed = true; build(); });
+          modal.appendChild(reveal);
+        } else {
+          const a = document.createElement("div");
+          a.className = "answer";
+          a.textContent = clue.a;
+          modal.appendChild(a);
+        }
+
+        modal.appendChild(buildTeamActions(value, decisions, (teamId, decision) => {
+          const prev = decisions[teamId];
+          const prevDelta = prev === "correct" ? value : prev === "wrong" ? -value : 0;
+          const newDelta = decision === "correct" ? value : -value;
+          decisions[teamId] = decision;
+          adjustScore(teamId, newDelta - prevDelta);
+          renderTeams();
+          build();
+        }));
+
+        const close = document.createElement("button");
+        close.className = "close-btn";
+        close.textContent = "Close & Mark Done";
+        close.addEventListener("click", () => {
+          markDone(roundKey, catIdx, clueIdx);
+          closeModal();
+          render();
+        });
+        modal.appendChild(close);
+      }
+      build();
+      showModal();
+    }
+
+    function openDailyDouble(roundKey, catIdx, clueIdx, cat, clue, defaultValue) {
+      // Phase 1: pick team and wager. Phase 2: show question + correct/incorrect for that team.
+      let phase = "wager";
+      let answerRevealed = false;
+      let chosenTeamId = state.teams[0] ? state.teams[0].id : null;
+      let wager = defaultValue;
+      let ddDecision = null; // "correct" | "wrong" | null
+
+      function build() {
+        modal.innerHTML = "";
+
+        const banner = document.createElement("div");
+        banner.className = "daily-double-banner";
+        banner.textContent = "Daily Double!";
+        modal.appendChild(banner);
+
+        const meta = document.createElement("div");
+        meta.className = "clue-meta";
+        meta.textContent = cat.name;
+        modal.appendChild(meta);
+
+        if (phase === "wager") {
+          if (state.teams.length === 0) {
+            const note = document.createElement("div");
+            note.className = "question";
+            note.textContent = "Add a team first!";
+            modal.appendChild(note);
+          } else {
+            const ctrls = document.createElement("div");
+            ctrls.className = "dd-controls";
+
+            const teamLabel = document.createElement("label");
+            teamLabel.textContent = "Which team controls this Daily Double?";
+            ctrls.appendChild(teamLabel);
+
+            const teamSel = document.createElement("select");
+            state.teams.forEach(t => {
+              const o = document.createElement("option");
+              o.value = t.id;
+              o.textContent = t.name + " (" + fmtMoney(t.score) + ")";
+              if (t.id === chosenTeamId) o.selected = true;
+              teamSel.appendChild(o);
+            });
+            teamSel.addEventListener("change", () => { chosenTeamId = parseInt(teamSel.value, 10); });
+            ctrls.appendChild(teamSel);
+
+            const wagerLabel = document.createElement("label");
+            wagerLabel.textContent = "Wager";
+            ctrls.appendChild(wagerLabel);
+
+            const wagerInput = document.createElement("input");
+            wagerInput.type = "number";
+            wagerInput.value = wager;
+            wagerInput.min = 0;
+            wagerInput.addEventListener("input", () => {
+              wager = parseInt(wagerInput.value, 10) || 0;
+            });
+            ctrls.appendChild(wagerInput);
+
+            modal.appendChild(ctrls);
+
+            const go = document.createElement("button");
+            go.className = "reveal-btn";
+            go.textContent = "Lock In Wager";
+            go.addEventListener("click", () => { phase = "play"; build(); });
+            modal.appendChild(go);
+          }
+        } else {
+          // play phase
+          const team = state.teams.find(t => t.id === chosenTeamId);
+          const tname = team ? team.name : "(no team)";
+
+          const wagerLine = document.createElement("div");
+          wagerLine.className = "question";
+          wagerLine.innerHTML = "<strong>" + tname + "</strong> wagers <strong>" + fmtMoney(wager) + "</strong>";
+          modal.appendChild(wagerLine);
+
+          const q = document.createElement("div");
+          q.className = "question";
+          q.textContent = clue.q;
+          modal.appendChild(q);
+
+          if (!answerRevealed) {
+            const reveal = document.createElement("button");
+            reveal.className = "reveal-btn";
+            reveal.textContent = "Reveal Answer";
+            reveal.addEventListener("click", () => { answerRevealed = true; build(); });
+            modal.appendChild(reveal);
+          } else {
+            const a = document.createElement("div");
+            a.className = "answer";
+            a.textContent = clue.a;
+            modal.appendChild(a);
+          }
+
+          const actions = document.createElement("div");
+          actions.className = "team-actions";
+          const ta = document.createElement("div");
+          ta.className = "team-action";
+          const nm = document.createElement("div");
+          nm.className = "team-action-name";
+          nm.textContent = tname + " · " + (team ? fmtMoney(team.score) : "");
+          ta.appendChild(nm);
+          const btns = document.createElement("div");
+          btns.className = "btns";
+
+          const applyDD = (newDecision) => {
+            if (ddDecision === newDecision) return;
+            const prevDelta = ddDecision === "correct" ? wager : ddDecision === "wrong" ? -wager : 0;
+            const newDelta = newDecision === "correct" ? wager : -wager;
+            ddDecision = newDecision;
+            adjustScore(chosenTeamId, newDelta - prevDelta);
+            renderTeams();
+            build();
+          };
+
+          const ok = document.createElement("button");
+          ok.className = "btn-correct";
+          if (ddDecision === "correct") {
+            ok.classList.add("selected");
+            ok.textContent = "✓ Correct (+" + fmtMoney(wager) + ")";
+          } else if (ddDecision === "wrong") {
+            ok.classList.add("unselected");
+            ok.textContent = "Correct (+" + fmtMoney(wager) + ")";
+          } else {
+            ok.textContent = "Correct (+" + fmtMoney(wager) + ")";
+          }
+          ok.addEventListener("click", () => applyDD("correct"));
+          btns.appendChild(ok);
+
+          const bad = document.createElement("button");
+          bad.className = "btn-wrong";
+          if (ddDecision === "wrong") {
+            bad.classList.add("selected");
+            bad.textContent = "✗ Incorrect (−" + fmtMoney(wager) + ")";
+          } else if (ddDecision === "correct") {
+            bad.classList.add("unselected");
+            bad.textContent = "Incorrect (−" + fmtMoney(wager) + ")";
+          } else {
+            bad.textContent = "Incorrect (−" + fmtMoney(wager) + ")";
+          }
+          bad.addEventListener("click", () => applyDD("wrong"));
+          btns.appendChild(bad);
+
+          ta.appendChild(btns);
+          actions.appendChild(ta);
+          modal.appendChild(actions);
+        }
+
+        const close = document.createElement("button");
+        close.className = "close-btn";
+        close.textContent = "Close & Mark Done";
+        close.addEventListener("click", () => {
+          markDone(roundKey, catIdx, clueIdx);
+          closeModal();
+          render();
+        });
+        modal.appendChild(close);
+      }
+      build();
+      showModal();
+    }
+
+    function buildTeamActions(value, decisions, onDecide) {
+      const wrap = document.createElement("div");
+      wrap.className = "team-actions";
+      if (state.teams.length === 0) {
+        const note = document.createElement("div");
+        note.style.color = "var(--text-dim)";
+        note.style.gridColumn = "1 / -1";
+        note.textContent = "Add at least one team to score this clue.";
+        wrap.appendChild(note);
+        return wrap;
+      }
+      state.teams.forEach(team => {
+        const card = document.createElement("div");
+        card.className = "team-action";
+
+        const nm = document.createElement("div");
+        nm.className = "team-action-name";
+        nm.textContent = team.name + " · " + fmtMoney(team.score);
+        card.appendChild(nm);
+
+        const btns = document.createElement("div");
+        btns.className = "btns";
+
+        const decision = decisions[team.id];
+
+        const ok = document.createElement("button");
+        ok.className = "btn-correct";
+        if (decision === "correct") {
+          ok.classList.add("selected");
+          ok.textContent = "✓ Correct (+$" + value + ")";
+        } else if (decision === "wrong") {
+          ok.classList.add("unselected");
+          ok.textContent = "Correct (+$" + value + ")";
+        } else {
+          ok.textContent = "Correct (+$" + value + ")";
+        }
+        ok.addEventListener("click", () => {
+          if (decisions[team.id] === "correct") return;
+          onDecide(team.id, "correct");
+        });
+        btns.appendChild(ok);
+
+        const bad = document.createElement("button");
+        bad.className = "btn-wrong";
+        if (decision === "wrong") {
+          bad.classList.add("selected");
+          bad.textContent = "✗ Incorrect (−$" + value + ")";
+        } else if (decision === "correct") {
+          bad.classList.add("unselected");
+          bad.textContent = "Incorrect (−$" + value + ")";
+        } else {
+          bad.textContent = "Incorrect (−$" + value + ")";
+        }
+        bad.addEventListener("click", () => {
+          if (decisions[team.id] === "wrong") return;
+          onDecide(team.id, "wrong");
+        });
+        btns.appendChild(bad);
+
+        card.appendChild(btns);
+        wrap.appendChild(card);
+      });
+      return wrap;
+    }
+
+    function adjustScore(teamId, delta) {
+      const team = state.teams.find(t => t.id === teamId);
+      if (!team) return;
+      team.score += delta;
+      saveState();
+    }
+
+    function showModal() { modalBackdrop.classList.add("active"); }
+    function closeModal() { modalBackdrop.classList.remove("active"); }
+
+    modalBackdrop.addEventListener("click", (e) => {
+      // do nothing on backdrop click — force using the close button so accidents don't lose progress
+    });
+
+    /* ---------- Final round ---------- */
+
+    function renderFinal() {
+      boardWrap.innerHTML = "";
+      const wrap = document.createElement("div");
+      wrap.className = "final-wrap";
+
+      const card = document.createElement("div");
+      card.className = "final-card";
+
+      const h = document.createElement("h2");
+      h.textContent = "Final Round";
+      card.appendChild(h);
+
+      const cat = document.createElement("div");
+      cat.className = "category-hint";
+      cat.textContent = "Category: " + DATA.final.categoryHint;
+      card.appendChild(cat);
+
+      // wagers grid
+      const wagersGrid = document.createElement("div");
+      wagersGrid.className = "wagers-grid";
+
+      if (state.teams.length === 0) {
+        const note = document.createElement("div");
+        note.style.color = "var(--jeo-cream)";
+        note.textContent = "Add at least one team to play the Final Round.";
+        card.appendChild(note);
+      } else {
+        state.teams.forEach(team => {
+          const row = document.createElement("div");
+          row.className = "wager-row";
+
+          const lbl = document.createElement("label");
+          lbl.textContent = team.name + " (" + fmtMoney(team.score) + ")";
+          row.appendChild(lbl);
+
+          const inp = document.createElement("input");
+          inp.type = "number";
+          inp.placeholder = "Wager";
+          inp.min = 0;
+          inp.value = state.final.wagers[team.id] !== undefined ? state.final.wagers[team.id] : "";
+          inp.addEventListener("input", () => {
+            const v = parseInt(inp.value, 10);
+            state.final.wagers[team.id] = isNaN(v) ? 0 : v;
+            saveState();
+          });
+          row.appendChild(inp);
+
+          // scoring buttons appear after answer is revealed
+          if (state.final.phase === "answer" || state.final.phase === "scored") {
+            const wager = state.final.wagers[team.id] || 0;
+            const decision = state.final.scored[team.id]; // "correct" | "wrong" | undefined
+            const btns = document.createElement("div");
+            btns.className = "team-buttons";
+
+            const applyFinal = (newDecision) => {
+              const prev = state.final.scored[team.id];
+              if (prev === newDecision) return;
+              const prevDelta = prev === "correct" ? wager : prev === "wrong" ? -wager : 0;
+              const newDelta = newDecision === "correct" ? wager : -wager;
+              adjustScore(team.id, newDelta - prevDelta);
+              state.final.scored[team.id] = newDecision;
+              saveState();
+              renderFinal();
+              renderTeams();
+            };
+
+            const ok = document.createElement("button");
+            ok.className = "btn-correct";
+            if (decision === "correct") {
+              ok.classList.add("selected");
+              ok.textContent = "✓ Correct (+" + fmtMoney(wager) + ")";
+            } else if (decision === "wrong") {
+              ok.classList.add("unselected");
+              ok.textContent = "Correct (+" + fmtMoney(wager) + ")";
+            } else {
+              ok.textContent = "Correct (+" + fmtMoney(wager) + ")";
+            }
+            ok.addEventListener("click", () => applyFinal("correct"));
+
+            const bad = document.createElement("button");
+            bad.className = "btn-wrong";
+            if (decision === "wrong") {
+              bad.classList.add("selected");
+              bad.textContent = "✗ Wrong (−" + fmtMoney(wager) + ")";
+            } else if (decision === "correct") {
+              bad.classList.add("unselected");
+              bad.textContent = "Wrong (−" + fmtMoney(wager) + ")";
+            } else {
+              bad.textContent = "Wrong (−" + fmtMoney(wager) + ")";
+            }
+            bad.addEventListener("click", () => applyFinal("wrong"));
+
+            btns.appendChild(ok);
+            btns.appendChild(bad);
+            row.appendChild(btns);
+          }
+
+          wagersGrid.appendChild(row);
+        });
+        card.appendChild(wagersGrid);
+      }
+
+      // phase content
+      if (state.final.phase === "question" || state.final.phase === "answer" || state.final.phase === "scored") {
+        const q = document.createElement("div");
+        q.className = "question-text";
+        q.textContent = DATA.final.question;
+        card.appendChild(q);
+      }
+      if (state.final.phase === "answer" || state.final.phase === "scored") {
+        const a = document.createElement("div");
+        a.className = "answer-text";
+        a.textContent = DATA.final.answer;
+        card.appendChild(a);
+      }
+
+      // controls
+      const controls = document.createElement("div");
+      controls.className = "final-controls";
+
+      if (state.final.phase === "wager") {
+        const reveal = document.createElement("button");
+        reveal.textContent = "Reveal Question";
+        reveal.addEventListener("click", () => {
+          state.final.phase = "question";
+          saveState();
+          renderFinal();
+        });
+        controls.appendChild(reveal);
+      } else if (state.final.phase === "question") {
+        const reveal = document.createElement("button");
+        reveal.textContent = "Reveal Answer";
+        reveal.addEventListener("click", () => {
+          state.final.phase = "answer";
+          saveState();
+          renderFinal();
+        });
+        controls.appendChild(reveal);
+      }
+
+      const restart = document.createElement("button");
+      restart.textContent = "Restart Final";
+      restart.style.background = "#8b2020";
+      restart.style.color = "white";
+      restart.addEventListener("click", () => {
+        if (!confirm("Restart the Final Round? (Wagers and scoring will be cleared but team scores will not be reverted.)")) return;
+        state.final = { wagers: {}, phase: "wager", scored: {} };
+        saveState();
+        renderFinal();
+      });
+      controls.appendChild(restart);
+
+      card.appendChild(controls);
+      wrap.appendChild(card);
+      boardWrap.appendChild(wrap);
+    }
+
+    /* ---------- Top-level controls ---------- */
+
+    tabBtns.forEach(b => {
+      b.addEventListener("click", () => {
+        state.currentRound = b.dataset.round;
+        saveState();
+        render();
+      });
+    });
+
+    document.getElementById("addTeamBtn").addEventListener("click", () => {
+      const id = state.nextTeamId++;
+      state.teams.push({ id, name: "Team " + id, score: 0 });
+      saveState();
+      renderTeams();
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      if (!confirm("Reset everything — teams, scores, and question progress?")) return;
+      state = defaultState();
+      saveState();
+      render();
+    });
+
+    render();
+  </script>
+</body>
+
+</html>
